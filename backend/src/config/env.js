@@ -23,7 +23,7 @@ const envSchema = z.object({
     .string()
     .trim()
     .url()
-    .default('http://localhost:3000/api/auth/callback'),
+    .optional(),
   EPSON_TOKEN_STORE_PATH: z.string().trim().default('.tokens.json'),
   EPSON_REQUEST_TIMEOUT_MS: z.coerce.number().int().min(1000).max(120000).default(30000),
   FRONTEND_URL: z.string().trim().url().default('http://localhost:3001')
@@ -50,7 +50,11 @@ export function parseEnvConfig(rawEnv = process.env) {
     epsonApiKey: parsed.data.EPSON_API_KEY,
     epsonApiBaseUrl: parsed.data.EPSON_API_BASE_URL,
     epsonAuthBaseUrl: parsed.data.EPSON_AUTH_BASE_URL,
-    epsonRedirectUri: parsed.data.EPSON_REDIRECT_URI,
+    epsonRedirectUri:
+      parsed.data.EPSON_REDIRECT_URI ||
+      (parsed.data.NODE_ENV === 'production'
+        ? 'https://epson-printing-studio.onrender.com/api/auth/callback'
+        : 'http://localhost:3000/api/auth/callback'),
     epsonTokenStorePath: parsed.data.EPSON_TOKEN_STORE_PATH,
     epsonRequestTimeoutMs: parsed.data.EPSON_REQUEST_TIMEOUT_MS,
     frontendUrl: parsed.data.FRONTEND_URL
