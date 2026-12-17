@@ -427,8 +427,16 @@ async function handleMcpRequest(request: Request) {
     enableJsonResponse: true
   });
 
+  const accept = request.headers.get('accept') || '';
+  let normalizedRequest = request;
+  if (!accept.includes('text/event-stream') || !accept.includes('application/json')) {
+    const headers = new Headers(request.headers);
+    headers.set('accept', 'application/json, text/event-stream');
+    normalizedRequest = new Request(request, { headers });
+  }
+
   await server.connect(transport);
-  return transport.handleRequest(request);
+  return transport.handleRequest(normalizedRequest);
 }
 
 export async function POST(request: Request) {
