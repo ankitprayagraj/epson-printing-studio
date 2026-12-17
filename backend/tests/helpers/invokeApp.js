@@ -146,7 +146,7 @@ export function createTestConfig(overrides = {}) {
     epsonApiKey: 'test-api-key-9012',
     epsonApiBaseUrl: 'https://api.epsonconnect.com/api/2',
     epsonAuthBaseUrl: 'https://auth.epsonconnect.com/auth',
-    epsonRedirectUri: 'http://localhost:3000/api/auth/callback',
+    epsonRedirectUri: 'https://epson-printing-studio.onrender.com/api/auth/callback',
     epsonTokenStorePath: '.test-tokens-unused.json',
     epsonRequestTimeoutMs: 5000,
     ...overrides
