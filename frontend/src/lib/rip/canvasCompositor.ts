@@ -178,8 +178,8 @@ export async function renderMediaSheetForPrint(params: {
       throw new Error('2D canvas context unavailable.');
     }
 
-    if (targetFormat === 'jpeg' || targetFormat === 'pdf' || params.pass === 'white') {
-      ctx.fillStyle = params.pass === 'white' ? '#000000' : '#ffffff';
+    if (targetFormat === 'jpeg' || targetFormat === 'pdf') {
+      ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, sheetW, sheetH);
     }
 
