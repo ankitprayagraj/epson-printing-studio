@@ -2,6 +2,7 @@ services:
   - type: web
     name: epson-connect-backend
     runtime: node
+    plan: free
     rootDir: backend
     buildCommand: npm install
     startCommand: npm start
@@ -19,6 +20,7 @@ services:
   - type: web
     name: acrorip-web-frontend
     runtime: node
+    plan: free
     rootDir: frontend
     buildCommand: npm install && npm run build
     startCommand: npm start
