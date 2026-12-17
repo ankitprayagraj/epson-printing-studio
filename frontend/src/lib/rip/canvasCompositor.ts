@@ -151,6 +151,7 @@ export async function renderMediaSheetForPrint(params: {
   white: WhiteTabSettings;
   pass: ViewChannelMode;
   format?: DirectPrintFormat;
+  opaqueBackground?: boolean;
 }): Promise<{ blob: Blob; fileName: string; widthPx: number; heightPx: number; effectiveDpi: number; format: DirectPrintFormat }> {
   const { widthMm, heightMm } = getEffectiveMediaDimensionsMm(
     params.printer,
@@ -178,7 +179,11 @@ export async function renderMediaSheetForPrint(params: {
       throw new Error('2D canvas context unavailable.');
     }
 
-    if (targetFormat === 'jpeg' || targetFormat === 'pdf') {
+    if (
+      params.opaqueBackground ||
+      targetFormat === 'jpeg' ||
+      targetFormat === 'pdf'
+    ) {
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, sheetW, sheetH);
     }

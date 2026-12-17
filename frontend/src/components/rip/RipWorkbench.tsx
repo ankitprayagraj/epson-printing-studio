@@ -935,7 +935,8 @@ export function RipWorkbench() {
           layout,
           color,
           white,
-          pass: 'white'
+          pass: 'white',
+          opaqueBackground: true
         });
         await submitJobToEpson(
           whiteSheet.blob,
@@ -951,7 +952,8 @@ export function RipWorkbench() {
           layout,
           color,
           white,
-          pass: 'color'
+          pass: 'color',
+          opaqueBackground: true
         });
         await submitJobToEpson(
           colorSheet.blob,
@@ -967,7 +969,8 @@ export function RipWorkbench() {
           layout,
           color,
           white,
-          pass: 'combined'
+          pass: 'combined',
+          opaqueBackground: true
         });
         await submitJobToEpson(
           composite.blob,
