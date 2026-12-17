@@ -890,9 +890,12 @@ export function RipWorkbench() {
     jobName: string,
     passLabel: string
   ) => {
-    const effectivePrintMode = fileName.toLowerCase().endsWith('.pdf')
-      ? 'document'
-      : printer.printMode;
+    const isImageFile = /\.(jpe?g|png)$/i.test(fileName);
+    const effectivePrintMode = isImageFile
+      ? 'photo'
+      : fileName.toLowerCase().endsWith('.pdf')
+        ? 'document'
+        : printer.printMode;
     const printSettings = buildEpsonPrintSettings(printer);
     const submitted = await epsonApiClient.printSheet({
       fileBlob: blob,
