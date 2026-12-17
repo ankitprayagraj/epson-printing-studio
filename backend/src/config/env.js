@@ -26,7 +26,7 @@ const envSchema = z.object({
     .optional(),
   EPSON_TOKEN_STORE_PATH: z.string().trim().default('.tokens.json'),
   EPSON_REQUEST_TIMEOUT_MS: z.coerce.number().int().min(1000).max(120000).default(30000),
-  FRONTEND_URL: z.string().trim().url().default('http://localhost:3001')
+  FRONTEND_URL: z.string().trim().url().optional()
 });
 
 /**
@@ -57,7 +57,11 @@ export function parseEnvConfig(rawEnv = process.env) {
         : 'http://localhost:3000/api/auth/callback'),
     epsonTokenStorePath: parsed.data.EPSON_TOKEN_STORE_PATH,
     epsonRequestTimeoutMs: parsed.data.EPSON_REQUEST_TIMEOUT_MS,
-    frontendUrl: parsed.data.FRONTEND_URL
+    frontendUrl:
+      parsed.data.FRONTEND_URL ||
+      (parsed.data.NODE_ENV === 'production'
+        ? 'https://epson-printing-studio-1.onrender.com'
+        : 'http://localhost:3001')
   });
 }
 
