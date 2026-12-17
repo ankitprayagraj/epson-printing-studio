@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: epson-connect-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: EPSON_CLIENT_ID
+        sync: false
+      - key: EPSON_CLIENT_SECRET
+        sync: false
+      - key: EPSON_API_KEY
+        sync: false
+
+  - type: web
+    name: acrorip-web-frontend
+    runtime: node
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: EPSON_API_SERVER_URL
+        sync: false

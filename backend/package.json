@@ -1,0 +1,28 @@
+{
+  "name": "epson-connect-v2-api",
+  "version": "1.0.0",
+  "description": "Node.js REST API and Swagger UI for Epson Connect V2 Printing, Schedule Printing, and Scanning",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/*.test.js",
+    "web:dev": "npm --prefix web run dev",
+    "web:build": "npm --prefix web run build",
+    "web:test": "npm --prefix web test",
+    "dev:all": "node scripts/devAll.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.1.0",
+    "multer": "^2.0.0",
+    "swagger-ui-express": "^5.0.1",
+    "zod": "^3.24.2"
+  }
+}

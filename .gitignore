@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Environment & OAuth Secrets
+.env
+.env*.local
+.tokens.json
+**/.env
+**/.env*.local
+**/.tokens.json
+
+# Build outputs
+.next/
+**/.next/
+out/
+dist/
+coverage/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store

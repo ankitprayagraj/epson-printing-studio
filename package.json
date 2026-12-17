@@ -1,0 +1,16 @@
+{
+  "name": "epson-printing-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AcroRIP-style Web RIP Studio (Next.js + MCP) and Epson Connect V2 Printing API (Node.js/Express)",
+  "scripts": {
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "test:backend": "npm --prefix backend test",
+    "test:frontend": "npm --prefix frontend test",
+    "test": "npm --prefix backend test && npm --prefix frontend test",
+    "typecheck:frontend": "npm --prefix frontend run typecheck",
+    "lint:frontend": "npm --prefix frontend run lint",
+    "build:frontend": "npm --prefix frontend run build"
+  }
+}
